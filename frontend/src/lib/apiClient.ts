@@ -4,7 +4,7 @@ import type { PatientInput, PredictionResult } from "./predictionEngine";
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 export async function predictFromAPI(input: PatientInput): Promise<PredictionResult> {
-  const response = await fetch(`${API_URL}/predict`, {
+  const response = await fetch(`${API_URL}/api/predict`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),
@@ -20,11 +20,12 @@ export async function predictFromAPI(input: PatientInput): Promise<PredictionRes
 
 export async function checkAPIHealth(): Promise<boolean> {
   try {
-    const response = await fetch(`${API_URL}/health`, { signal: AbortSignal.timeout(3000) });
+    const response = await fetch(`${API_URL}/api/health`, { signal: AbortSignal.timeout(3000) });
     if (!response.ok) return false;
     const data = await response.json();
-    return data.disorder_model_loaded && data.subclass_model_loaded;
+    return data.disorder_model_loaded !== undefined;
   } catch {
     return false;
   }
 }
+

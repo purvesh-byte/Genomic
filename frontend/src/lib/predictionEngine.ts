@@ -34,7 +34,9 @@ export interface PredictionResult {
   riskFactors: { factor: string; impact: number; category: string }[];
   classDistribution: { name: string; probability: number }[];
   subclassDistribution: { name: string; probability: number }[];
+  aiInsights?: string;
 }
+
 
 const GENETIC_DISORDERS = [
   "Mitochondrial genetic inheritance disorders",

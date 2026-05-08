@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from "recharts";
-import { AlertTriangle, CheckCircle, Shield, TrendingUp } from "lucide-react";
+import { AlertTriangle, CheckCircle, Shield, TrendingUp, Sparkles } from "lucide-react";
 import type { PredictionResult } from "@/lib/predictionEngine";
 
 const CHART_COLORS = [
@@ -194,6 +194,26 @@ export default function PredictionReport({ result }: { result: PredictionResult 
           </div>
         </motion.div>
       </div>
+
+      {/* AI Insights */}
+      {result.aiInsights && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7 }}
+          className="glass-card p-6 border-l-4 border-primary mt-6"
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <div className="p-2 rounded-lg bg-primary/10">
+              <Sparkles className="w-5 h-5 text-primary" />
+            </div>
+            <h3 className="section-title">AI Counselor Insights</h3>
+          </div>
+          <p className="text-foreground leading-relaxed italic">
+            "{result.aiInsights}"
+          </p>
+        </motion.div>
+      )}
 
       {/* Disclaimer */}
       <div className="glass-card p-4 border-l-4 border-warning">
